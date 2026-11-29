@@ -2,7 +2,7 @@
 
 Incudo is a free character builder for tabletop games. This page explains how to install it, add content, build a
 character, and get the character out as a file, a text sheet, a PDF or a print. It covers the desktop app for Windows.
-The phone app comes after 1.0.
+The Android app is in testing on Google Play and is not public yet.
 
 **Incudo ships no rulebook content.** It comes with a definition of how a D&D 5e character is built, but every race,
 class, spell and item comes from a content source that you add yourself. Until you add one there is nothing to choose.
