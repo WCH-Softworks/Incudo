@@ -5,8 +5,11 @@
 A tabletop character builder for desktop and mobile that works with any game system. Free and
 open source.
 
-> **Status: early.** The desktop app builds, saves and imports characters offline, for player
-> characters and NPCs. The mobile app is not started. See [ROADMAP.md](./ROADMAP.md).
+> **Status:** the desktop app is released. The current version is on the
+> [Releases page](https://github.com/WCH-Softworks/Incudo/releases), and the app updates itself from there.
+> The Windows installer is tested before each release; the macOS and Linux installers are built
+> but not yet tested. The Android app is in internal testing on Google Play and is not public yet.
+> See [ROADMAP.md](./ROADMAP.md).
 
 ## Why
 
@@ -23,7 +26,9 @@ Incudo reads all of it, and adds the following:
   characters with it.
 - **Several kinds of character.** A system can declare more than one kind, each with its own
   build steps and sheet. D&D 5e has player characters, NPCs and legendary creatures.
-- **Desktop and mobile.** Both apps share the engine, the importer and the view-models.
+- **Desktop and phone.** The desktop app runs on Windows, macOS and Linux, and the phone app on
+  Android. Both share the engine, the importer and the view-models, and open the same character
+  files.
 - **Content read online or downloaded.** A content source can be read straight from its
   repository, or downloaded for offline use. Either way, what is read is cached.
 - **Aurora import.** Incudo imports Aurora content and Aurora saved characters directly. Its own
@@ -48,12 +53,19 @@ interests you, open an issue.
 The logo, an anvil under a gear, was drawn by the maintainer and is in [`brand/`](./brand/). The
 desktop app's icons are resized copies of it, made with `npx tauri icon`; see
 [`apps/desktop/src-tauri/icons/`](./apps/desktop/src-tauri/icons/). The logo is a working
-version, not a final one.
+version, not a final one. The phone app still uses Expo's default icon and splash screen until
+its own are drawn.
 
 Game content is not AI-generated either. It comes from the content sources you add, which are
 written and maintained by people. Incudo reads that content and does not change it.
 
 ## Using it
+
+Download the installer for your system from the
+[Releases page](https://github.com/WCH-Softworks/Incudo/releases). The installers are not signed,
+so Windows SmartScreen warns about an unknown publisher; the guide below says what to do. Once
+installed, the app checks for a newer release when it starts (you can turn this off in Settings)
+and installs it only when you say so.
 
 **[How to use Incudo](./docs/USER-GUIDE.md)**: installing the Windows app, adding content, building a character,
 importing from Aurora, and exporting or printing a sheet. To report a problem, [open an issue](https://github.com/WCH-Softworks/Incudo/issues/new/choose).
@@ -62,13 +74,15 @@ importing from Aurora, and exporting or printing a sheet. To report a problem, [
 
 ```bash
 npm install
-npm run desktop       # the app, at http://localhost:41730
+npm run desktop       # the desktop app, at http://localhost:41730
+npm run mobile        # the phone app's dev server, for Expo Go or an Android emulator
 npm run corpus:sync   # optional: download the AuroraLegacy content for the full test suite
 npm test
 ```
 
-The app opens on a character library. Choose a folder, add a content source, and build a
-character.
+The desktop app opens on a character library. Choose a folder, add a content source, and build a
+character. [`apps/mobile/README.md`](./apps/mobile/README.md) explains how to run the phone app
+on an emulator or a phone.
 
 Incudo loads the full AuroraLegacy corpus, about 740 files and 14,000 elements, with no errors.
 The tests that check this run in CI against the current version of that repository; see
@@ -83,7 +97,7 @@ packages/aurora-import   reads Aurora content and saves into Incudo's model
 packages/content         content sources: online, cached, bundled, layered
 packages/ui              shared view-models and components
 apps/desktop             desktop app (Tauri and React)
-apps/mobile              mobile app (Expo), not started
+apps/mobile              phone app (Expo, Android)
 systems/dnd5e            the D&D 5e system definition (data, not code)
 tools/verify             tests against real content and saves; not shipped
 ```
@@ -94,20 +108,22 @@ tools/verify             tests against real content and saves; not shipped
 |---|---|
 | [docs/USER-GUIDE.md](./docs/USER-GUIDE.md) | how to use the app |
 | [docs/SYSTEM-GUIDE.md](./docs/SYSTEM-GUIDE.md) | how to write a game system definition |
-| [ROADMAP.md](./ROADMAP.md) | the plan up to 1.0 and after |
+| [ROADMAP.md](./ROADMAP.md) | what is done and what comes next |
 | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | how the parts fit together |
 | [docs/DATA-MODEL.md](./docs/DATA-MODEL.md) | elements, systems and characters |
 | [docs/AURORA-FORMAT.md](./docs/AURORA-FORMAT.md) | the Aurora content format |
 | [docs/AURORA-SAVE-FORMAT.md](./docs/AURORA-SAVE-FORMAT.md) | the Aurora save format |
 | [docs/LICENSING.md](./docs/LICENSING.md) | which game systems can be distributed with Incudo |
+| [docs/PRIVACY.md](./docs/PRIVACY.md) | what the apps request over the network, and what they never send |
+| [docs/RELEASE-CHECK.md](./docs/RELEASE-CHECK.md) | how a desktop release is checked before it is published |
+| [docs/PLAY-RELEASE.md](./docs/PLAY-RELEASE.md) | how the phone app is built and released on Google Play |
 | [docs/CODE-REUSE-POLICY.md](./docs/CODE-REUSE-POLICY.md) | which packages may import which |
 | [docs/adr/](./docs/adr/) | design decisions and their trade-offs |
 
 ## Contributing
 
-**Incudo is not merging contributions yet.** Until the first release, I am keeping the
-architecture under one maintainer, because the data model is still changing. This will change
-later.
+**Incudo is not merging contributions yet.** For now I am keeping the architecture under one
+maintainer, because the data model is still changing. This will change later.
 
 In the meantime:
 

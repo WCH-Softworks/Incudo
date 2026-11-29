@@ -2582,8 +2582,9 @@ An ADR first. Not iOS: that waits for the maintainer's environment, as macOS doe
   maintainer**: the icon, splash and store graphics; the Play account, the upload key and the four secrets.
   *2026-11-20*: the development-build drive is done (eleven bugs fixed), a release build smoke-tested.
   *2026-11-26*: [ADR 0135](./docs/adr/0135-ci-uploads-the-phone-s-bundle-to-google-play-after-the-maintainer-approves-the-run.md)
-  (Proposed) plans the upload by CI, with fastlane, behind a `play` environment the maintainer approves; built as
-  separate pull requests once accepted.
+  plans the upload by CI, with fastlane, behind a `play` environment the maintainer approves. Accepted and built the same
+  day (Phone tag, Phone release and Phone promote; every tag goes to internal testing first). `mobile-v1.0.1` is on
+  Play's internal testing track. Next: closed testing, then production.
 - **A draft of an unsaved character on the phone, after the listing** (the maintainer's call, 2026-11-20). The phone keeps
   a build in memory until Save, so Android ending the app in the background loses it; the desktop keeps a draft (ADR
   0066). Found driving the emulator, where a development reload lost a character twice.
@@ -2600,9 +2601,8 @@ copy finds the next.
   Tauri's updater with a minisign key of Incudo's own (not code signing: the installers stay unsigned), `latest.json`
   written once by the release workflow and read from the newest *published* release only, so a draft or an rc is never
   offered. The app checks at start (Settings can turn it off) and on Help, "Check for updates…", and downloads and
-  installs only when the user says so. **Waiting on the maintainer**: generating the key pair, pasting the public key
-  into `tauri.conf.json` (the release refuses the placeholder), the two secrets, and publishing the release. **Not
-  done**: an update installed end to end, which needs two signed releases; skipping a version; `.deb`/`.rpm` updates.
+  installs only when the user says so. **Shipped in 1.1.0** (2026-11-25). 1.2.0 (2026-11-26) was the first update
+  installed end to end, from an installed 1.1.0 through the app. **Not done**: skipping a version; `.deb`/`.rpm` updates.
 
 ### 1.x — macOS, Linux and iOS
 After 1.0, by the maintainer's call (2026-10-12): none of the three has an environment to run on yet, and testing on them
