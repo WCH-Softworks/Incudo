@@ -8,7 +8,7 @@ open source.
 > **Status:** the desktop app is released. The current version is on the
 > [Releases page](https://github.com/WCH-Softworks/Incudo/releases), and the app updates itself from there.
 > The Windows installer is tested before each release; the macOS and Linux installers are built
-> but not yet tested. The Android app is in internal testing on Google Play and is not public yet.
+> but not yet tested. The Android app is in closed testing on Google Play: [join the test](#android-closed-test).
 > See [ROADMAP.md](./ROADMAP.md).
 
 ## Why
@@ -66,6 +66,19 @@ Download the installer for your system from the
 so Windows SmartScreen warns about an unknown publisher; the guide below says what to do. Once
 installed, the app checks for a newer release when it starts (you can turn this off in Settings)
 and installs it only when you say so.
+
+### Android closed test
+
+The Android app is in closed testing on Google Play before it goes public, and anyone can join:
+
+1. Join the testers group: [groups.google.com/g/incudo-test](https://groups.google.com/g/incudo-test).
+2. On your Android phone, signed in with the same Google account, open
+   [the test page](https://play.google.com/apps/testing/com.wchsoftworks.incudo) and tap **Become a tester**.
+3. Install Incudo from [Google Play](https://play.google.com/store/apps/details?id=com.wchsoftworks.incudo).
+
+Please stay in the test for at least 14 days: Google Play lets the app go public only after enough
+testers have stayed opted in that long. On first run, open **Content** and add the suggested source
+to have something to build with.
 
 **[How to use Incudo](./docs/USER-GUIDE.md)**: installing the Windows app, adding content, building a character,
 importing from Aurora, and exporting or printing a sheet. To report a problem, [open an issue](https://github.com/WCH-Softworks/Incudo/issues/new/choose).
