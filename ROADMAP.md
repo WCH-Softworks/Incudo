@@ -2585,6 +2585,7 @@ An ADR first. Not iOS: that waits for the maintainer's environment, as macOS doe
   plans the upload by CI, with fastlane, behind a `play` environment the maintainer approves. Accepted and built the same
   day (Phone tag, Phone release and Phone promote; every tag goes to internal testing first). `mobile-v1.0.1` is on
   Play's internal testing track. Next: closed testing, then production.
+  *2026-12-29*: 1.0.2 gives the app its icon and splash, the logo in white on black (the maintainer's choice).
 - **A draft of an unsaved character on the phone, after the listing** (the maintainer's call, 2026-11-20). The phone keeps
   a build in memory until Save, so Android ending the app in the background loses it; the desktop keeps a draft (ADR
   0066). Found driving the emulator, where a development reload lost a character twice.

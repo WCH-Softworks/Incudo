@@ -2,8 +2,9 @@
   "expo": {
     "name": "Incudo",
     "slug": "incudo",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "default",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "platforms": [
       "android",
@@ -12,7 +13,12 @@
     "scheme": "incudo",
     "android": {
       "package": "com.wchsoftworks.incudo",
-      "versionCode": 1000199,
+      "versionCode": 1000299,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "monochromeImage": "./assets/adaptive-foreground.png",
+        "backgroundColor": "#000000"
+      },
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -58,6 +64,14 @@
       ],
       "./plugins/backup-rules.cjs",
       "./plugins/debug-symbols.cjs",
+      [
+        "expo-splash-screen",
+        {
+          "image": "../../brand/incudo-logo-white-1080.png",
+          "imageWidth": 140,
+          "backgroundColor": "#000000"
+        }
+      ],
       "expo-sqlite",
       "expo-status-bar"
     ]

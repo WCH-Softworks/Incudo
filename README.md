@@ -53,8 +53,8 @@ interests you, open an issue.
 The logo, an anvil under a gear, was drawn by the maintainer and is in [`brand/`](./brand/). The
 desktop app's icons are resized copies of it, made with `npx tauri icon`; see
 [`apps/desktop/src-tauri/icons/`](./apps/desktop/src-tauri/icons/). The logo is a working
-version, not a final one. The phone app still uses Expo's default icon and splash screen until
-its own are drawn.
+version, not a final one. The phone app's icon and splash screen are the same logo, white on
+black; see [`apps/mobile/assets/`](./apps/mobile/assets/).
 
 Game content is not AI-generated either. It comes from the content sources you add, which are
 written and maintained by people. Incudo reads that content and does not change it.

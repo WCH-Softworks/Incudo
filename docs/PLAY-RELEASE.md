@@ -26,8 +26,8 @@ Actions tab) and `mobile-promote.yml` (move a build to the next track).
 
 The version code comes from the tag, never from a run number: `MAJOR·1 000 000 + MINOR·10 000 + PATCH·100 + N`, where N
 is the candidate's number and 99 the release (`apps/mobile/scripts/release-version.cjs`). Play holds 1 000 099 (1.0.0,
-uploaded by hand) and 1 000 101 (`mobile-v1.0.1-rc.1`, the first CI upload), so the next tag is `mobile-v1.0.1`
-(1 000 199).
+uploaded by hand), 1 000 101 (`mobile-v1.0.1-rc.1`, the first CI upload) and 1 000 199 (`mobile-v1.0.1`), so the next
+tag is `mobile-v1.0.2` (1 000 299).
 
 **A release is tagged `mobile-vX.Y.Z` directly, and a tag is never reused** (the maintainer's call, 2026-11-26, the same
 rule as the desktop's). Internal testing is where a build is tried before anyone else gets it, so a candidate tag adds
