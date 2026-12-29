@@ -1,0 +1,1 @@
+Incudo has its own icon and opening screen: the anvil and gear, white on black.

@@ -19,7 +19,7 @@ const require = createRequire(import.meta.url);
 const read = (...parts: string[]): string => readFileSync(join(root, ...parts), 'utf8');
 
 const app = JSON.parse(read('apps', 'mobile', 'app.json')) as {
-  expo: { version: string; plugins: unknown[]; android: { package: string; versionCode: number; blockedPermissions: string[] } };
+  expo: { version: string; plugins: unknown[]; icon: string; android: { package: string; versionCode: number; blockedPermissions: string[]; adaptiveIcon: { foregroundImage: string; monochromeImage: string; backgroundColor: string } } };
 };
 const pkg = JSON.parse(read('apps', 'mobile', 'package.json')) as { version: string };
 const { parseTag, versionCode, RELEASE } = require(join(mobile, 'scripts', 'release-version.cjs')) as {
@@ -60,6 +60,21 @@ test("the phone's version is one number, and the committed code is the release's
   assert.equal(app.expo.version, pkg.version, 'app.json and apps/mobile/package.json name the same version');
   assert.match(app.expo.version, /^\d+\.\d+\.\d+$/, 'no -rc in the app: the tag says what is a candidate');
   assert.equal(app.expo.android.versionCode, versionCode(app.expo.version), 'the committed versionCode is the release (N = 99)');
+});
+
+test("the icon and the splash are the logo's files, on one background, never Expo's stand-ins", () => {
+  const splash = app.expo.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen') as
+    | [string, { image: string; backgroundColor: string }]
+    | undefined;
+  assert.ok(splash, 'app.json sets the splash screen');
+  const { adaptiveIcon } = app.expo.android;
+  for (const image of [app.expo.icon, adaptiveIcon.foregroundImage, adaptiveIcon.monochromeImage, splash[1].image]) {
+    const png = readFileSync(join(mobile, image));
+    assert.equal(png.toString('latin1', 1, 4), 'PNG', image);
+    // Width and height, from the PNG's header.
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1080, 1080], `${image} is square and full size`);
+  }
+  assert.equal(splash[1].backgroundColor, adaptiveIcon.backgroundColor);
 });
 
 test('a version code only rises: candidates, then the release, then the next version', () => {

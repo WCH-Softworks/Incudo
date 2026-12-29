@@ -210,8 +210,8 @@ The one gap this ever blocked is now filled by a person: `brand/` holds the real
 `apps/desktop/src-tauri/icons/` is generated from it with `npx tauri icon`. **Downscaling and
 re-encoding supplied art is not generating it**, and neither is deleting the mobile and
 Windows-Store variants that command also writes. Compositing the glyph onto a coloured tile
-*would* be a design decision, which is why it has not been done and is named as an open one
-instead — see that directory's README. The two source PNGs were re-encoded on the way in (4.67 MB
+*is* a design decision: the maintainer made it for the phone (white on black, 2026-12-29), and for
+the desktop it is still open — see that directory's README. The two source PNGs were re-encoded on the way in (4.67 MB
 each, stored uncompressed, down to 24 KB and 14 KB) and the decoded pixels are byte-for-byte
 what was supplied.
 
@@ -462,8 +462,8 @@ Phase 6's first item and the read half of its second (it builds nothing). Things
   `application/octet-stream` on purpose: `application/zip` makes Android append ".zip". The provider never replaces a
   file ("name (1).incu", reported as such). Expo Go's floating tools button sits over the header's right corner; switch
   it off in its menu before tapping Export in a drive.
-- **No icon or splash**: Expo's stand in, a marked gap (`brand/`'s tile is undecided). Never generate one. The Play
-  listing waits on them too (ADR 0132).
+- **The icon and splash are the logo, white on black** (the maintainer's call, 2026-12-29): scaled copies of `brand/`'s
+  white logo in `apps/mobile/assets/`, whose README has the sizes. Never generate one.
 
 **A character is played on the phone and the desktop alike, and what is spent is an input on it**
 ([ADR 0084](docs/adr/0084-play-state-is-an-input-on-the-character-and-what-it-tracks-is-read-from-the-sheet.md)),
