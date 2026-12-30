@@ -2,7 +2,7 @@
   "expo": {
     "name": "Incudo",
     "slug": "incudo",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -13,7 +13,7 @@
     "scheme": "incudo",
     "android": {
       "package": "com.wchsoftworks.incudo",
-      "versionCode": 1000299,
+      "versionCode": 1000399,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",
         "monochromeImage": "./assets/adaptive-foreground.png",
@@ -64,6 +64,8 @@
       ],
       "./plugins/backup-rules.cjs",
       "./plugins/debug-symbols.cjs",
+      "./plugins/navigation-buttons.cjs",
+      "./plugins/network-trust.cjs",
       [
         "expo-splash-screen",
         {

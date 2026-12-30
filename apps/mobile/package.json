@@ -1,12 +1,13 @@
 {
   "name": "@incudo/mobile",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Incudo mobile shell (Expo). Layout and platform I/O only.",
   "type": "module",
   "main": "index.ts",
   "exports": {
     ".": "./index.ts",
+    "./whole-file": "./src/whole-file.ts",
     "./zip": "./src/zip.ts"
   },
   "scripts": {

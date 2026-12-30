@@ -30,7 +30,7 @@ export const CORPUS_GROUPS = {
       'content-browser', 'content-format', 'content-refresh', 'converted-source', 'converter-boundary', 'corpus',
       'corpus-groups', 'corpus-suite', 'desktop-dialogs', 'desktop-slide-focus', 'desktop-start', 'desktop-updater',
       'desktop-window', 'feature-library', 'forbidden-names', 'format-versions', 'hidden-items', 'homebrew-elements',
-      'homebrew-source', 'index-walk', 'legendary-content', 'missing-content', 'mobile-build', 'mobile-release',
+      'homebrew-source', 'index-walk', 'legendary-content', 'missing-content', 'mobile-build', 'mobile-download', 'mobile-release',
       'mobile-runtime', 'mobile-zip', 'negation-filter', 'no-local-clones', 'node-platform', 'node-zip', 'open-check',
       'optional-features', 'printings', 'private-saves', 'publications', 'received-files', 'release-check',
       'release-workflow', 'ritual-filter', 'sample-saves', 'schemas', 'source-parts', 'starting-equipment-content',

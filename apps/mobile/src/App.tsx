@@ -14,7 +14,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { DarkTheme, DefaultTheme, NavigationContainer, createNavigationContainerRef, useFocusEffect } from '@react-navigation/native';
 import { createNativeStackNavigator, type NativeStackScreenProps } from '@react-navigation/native-stack';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { strToU8 } from 'fflate';
 import { useColorScheme } from 'react-native';
@@ -218,7 +218,7 @@ export function App() {
       <PlatformContext.Provider value={platform}>
         <PresentReceived.Provider value={presentReceived}>
         <NavigationContainer ref={navigationRef} theme={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-          <Stack.Navigator>
+          <Stack.Navigator screenLayout={({ children }) => <Sides>{children}</Sides>}>
             <Stack.Screen name="Library" component={LibraryScreen} options={{ title: 'Characters' }} />
             <Stack.Screen name="Sheet" component={SheetScreen} options={({ route }) => ({ title: route.params.title })} />
             <Stack.Screen name="Build" component={BuildScreen} options={({ route }) => ({ title: route.params.title })} />
@@ -235,13 +235,24 @@ export function App() {
   );
 }
 
+/** A screen's page, kept clear of what covers its sides: the navigation buttons when the phone is held sideways. */
+function Sides({ children }: { children: React.ReactNode }) {
+  const palette = usePalette();
+  return (
+    <SafeAreaView edges={['left', 'right']} style={{ flex: 1, backgroundColor: palette.background }}>
+      {children}
+    </SafeAreaView>
+  );
+}
+
 /** The line over the screen while an import runs: its words `saveImportLine`'s, its progress the content load's. */
 function ImportLine({ saves, phase }: { saves: ReceivedFile[]; phase: SaveImportPhase }) {
   const { sources } = usePlatform();
   const palette = usePalette();
   const content = useSyncExternalStore(sources.subscribe, sources.getState);
+  const { left, right } = useSafeAreaInsets();
   return (
-    <View style={[styles.importLine, { backgroundColor: palette.surface }]} accessibilityLiveRegion="polite">
+    <View style={[styles.importLine, { backgroundColor: palette.surface, left: 12 + left, right: 12 + right }]} accessibilityLiveRegion="polite">
       <ActivityIndicator color={palette.accent} />
       <Text style={[styles.body, { color: palette.text, flex: 1 }]}>{saveImportLine(saves, phase, content.loading?.progress)}</Text>
     </View>
@@ -626,8 +637,6 @@ const styles = StyleSheet.create({
   tabText: { fontSize: 15, fontWeight: '600' },
   importLine: {
     position: 'absolute',
-    left: 12,
-    right: 12,
     bottom: 24,
     borderRadius: 8,
     padding: 12,

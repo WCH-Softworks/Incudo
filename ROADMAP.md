@@ -2586,6 +2586,9 @@ An ADR first. Not iOS: that waits for the maintainer's environment, as macOS doe
   day (Phone tag, Phone release and Phone promote; every tag goes to internal testing first). `mobile-v1.0.1` is on
   Play's internal testing track. Next: closed testing, then production.
   *2026-12-29*: 1.0.2 gives the app its icon and splash, the logo in white on black (the maintainer's choice).
+  *2026-12-30*: 1.0.2 was [driven on Android 7.0, 11, 13 and 14](./docs/release-checks/mobile-v1.0.3.md) and is not for
+  production: a refresh left the content unloaded until a restart, Android 7.0 could not download any, and a dropped connection
+  lost entries without a word. 1.0.3 fixes all three.
 - **A draft of an unsaved character on the phone, after the listing** (the maintainer's call, 2026-11-20). The phone keeps
   a build in memory until Save, so Android ending the app in the background loses it; the desktop keeps a draft (ADR
   0066). Found driving the emulator, where a development reload lost a character twice.
