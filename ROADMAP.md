@@ -2651,7 +2651,8 @@ the audit described at the end of that phase.
 - **Shorter picker lists** (found by a UX pass on 2026-10-19): Race offers 139 rows, Background 118, a level 1
   Wizard's spellbook 87 spells and a 2014 Fighter's feat list 183, most of them two or three printings of one thing,
   and every row ends with its book, alignments and languages included. The edition item above should shorten
-  most of these. Three changes: the character's Books list where the choice is made (at the head of Build or in the picker), so a table that plays one edition can narrow it
+  most of these. Three changes: the character's Books list where the choice is made (at the head of Build or in the
+  picker), so a table that plays one edition can narrow it
   there; reprints grouped under one name with an edition chip, so a new player is not left to guess which "Elf" to
   take; and the book left off where every row in a list shares it. After the first release, by the maintainer's call:
   players coming from Aurora are used to long lists.
