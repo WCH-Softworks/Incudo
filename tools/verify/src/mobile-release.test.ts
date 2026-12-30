@@ -10,6 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { X509Certificate } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
@@ -49,6 +50,14 @@ const backup = require(join(mobile, 'plugins', 'backup-rules.cjs')) as {
   INCLUDED: string[];
   DATA_EXTRACTION_RULES: string;
   FULL_BACKUP_CONTENT: string;
+};
+const trust = require(join(mobile, 'plugins', 'network-trust.cjs')) as {
+  CERTIFICATE: string;
+  VARIANTS: Record<string, boolean>;
+  networkConfig: (cleartext: boolean) => string;
+};
+const buttons = require(join(mobile, 'plugins', 'navigation-buttons.cjs')) as {
+  addNavigationButtons: (contents: string) => string;
 };
 
 test("the package name is the one Play knows the app by, and never changes", () => {
@@ -126,6 +135,41 @@ test('Android backs up the library and the settings, never a source', () => {
   assert.match(platform, /new Directory\(Paths\.document, 'library'\)/);
   assert.match(platform, /openDatabaseAsync\('incudo\.db'\)/);
   assert.match(platform, /new Directory\(Paths\.document, 'sources'\)/);
+});
+
+test('every file the phone writes is waited for before it is read, shared or called saved', () => {
+  // `File.write` returns a promise since Expo SDK 58. Not waited for, a refresh read back a half-written source on every
+  // Android tried ("Unexpected end of input"), and a character read "Saved" before it was.
+  const platform = read('apps', 'mobile', 'src', 'platform.ts');
+  const writes = platform.split('\n').filter((line) => /\bfile\.write\(/.test(line));
+  assert.ok(writes.length > 0, 'the phone writes files');
+  assert.deepEqual(writes.filter((line) => !/\bawait file\.write\(/.test(line)), []);
+});
+
+test('the phone trusts the root GitHub needs on Android 7.0, and only a development build may use http', () => {
+  assert.ok(app.expo.plugins.includes('./plugins/network-trust.cjs'), 'app.json applies the plugin');
+  const root = new X509Certificate(readFileSync(trust.CERTIFICATE));
+  assert.equal(root.fingerprint256, '96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6');
+  assert.ok(new Date(root.validTo) > new Date(), 'not expired');
+  assert.deepEqual(trust.VARIANTS, { main: false, debug: true, debugOptimized: true });
+  assert.match(trust.networkConfig(false), /cleartextTrafficPermitted="false"/);
+  assert.match(trust.networkConfig(false), /<certificates src="system" \/>/, "the system's own certificates still count");
+  assert.doesNotMatch(trust.networkConfig(false), /src="user"/);
+});
+
+test("the navigation buttons follow the phone's theme while the app is open, written into the generated activity once", () => {
+  assert.ok(app.expo.plugins.includes('./plugins/navigation-buttons.cjs'), 'app.json applies the plugin');
+  const activity = 'import android.os.Build\n\nclass MainActivity : ReactActivity() {\n}\n';
+  const written = buttons.addNavigationButtons(activity);
+  assert.match(written, /override fun onConfigurationChanged[\s\S]*isAppearanceLightNavigationBars[\s\S]*\}\n\}\n$/);
+  assert.equal(buttons.addNavigationButtons(written), written, 'a second prebuild adds nothing');
+  assert.throws(() => buttons.addNavigationButtons('class Other {}'));
+});
+
+test('every screen is kept clear of what covers its sides when the phone is held sideways', () => {
+  const screens = read('apps', 'mobile', 'src', 'App.tsx');
+  assert.match(screens, /<Stack\.Navigator screenLayout=\{\(\{ children \}\) => <Sides>\{children\}<\/Sides>\}>/);
+  assert.match(screens, /<SafeAreaView edges=\{\['left', 'right'\]\}/);
 });
 
 test('NetInfo never checks reachability by requesting an address of its own', () => {

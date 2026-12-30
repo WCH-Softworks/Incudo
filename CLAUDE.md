@@ -663,6 +663,12 @@ Phase 6's last item. Things to know before touching it:
   `partMeta`), which the desktop's pane now prints too.
 - **`decodeText` reads UTF-16 by hand**: Hermes's `TextDecoder` knows UTF-8 only. **The phone's picker keeps a list of
   values in its given order** (`searchCandidates(…, ordered)` when `details: false`).
+- **What 1.0.2 got wrong, driven on Android 7.0, 11, 13 and 14** (`docs/release-checks/mobile-v1.0.3.md`): since SDK 58
+  `File.write` returns a promise, so **await every one** (`writeSync` is the synchronous one). **Expo's `fetch` resolves a
+  body a dropped connection cut off**, with a 200: every download goes through `fetchWhole` (`src/whole-file.ts`), which
+  asks again and then fails. `plugins/network-trust.cjs` adds ISRG Root X1 for Android 7.0,
+  `plugins/navigation-buttons.cjs` recolours the navigation buttons when the theme changes under an open app, and `Sides`
+  (`App.tsx`) keeps every screen clear of them when the phone is on its side.
 - **The drive's record is `docs/release-checks/mobile-v1.0.0-rc.1.md`**, with what was found and not fixed. Never
   generate the icon, splash or store graphics: they are the maintainer's.
 

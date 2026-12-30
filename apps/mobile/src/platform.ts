@@ -6,7 +6,7 @@
  *
  * | port             | phone                                                     |
  * |------------------|-----------------------------------------------------------|
- * | `Fetcher`        | React Native's `fetch` (no CORS, so conditional)          |
+ * | `Fetcher`        | Expo's `fetch` (no CORS, so conditional), and only whole files (`whole-file.ts`) |
  * | `Storage`        | one SQLite table, through `expo-sqlite`                   |
  * | `CharacterStore` | a `library` folder in the app's own documents, `expo-file-system` |
  * | `FilePicker`     | the system's document picker, through `expo-file-system`  |
@@ -56,14 +56,21 @@ import type {
 import { assertPlainFileName } from '@incudo/core';
 import type { ConnectionState, ReceivedFile } from '@incudo/ui';
 
+import { fetchWhole } from './whole-file.ts';
+
 /**
- * React Native's `fetch` is not a web page's: no origin, no CORS preflight, so `If-None-Match` may be sent and a 304
+ * A phone's `fetch` is not a web page's: no origin, no CORS preflight, so `If-None-Match` may be sent and a 304
  * read (ADR 0050).
  */
 export class MobileFetcher implements Fetcher {
   readonly conditional = true;
 
-  async fetchText(url: string, opts?: FetchOptions): Promise<FetchResult> {
+  /** A file cut off on the way is asked for again, and never handed on as if it were all there (`whole-file.ts`). */
+  fetchText(url: string, opts?: FetchOptions): Promise<FetchResult> {
+    return fetchWhole(() => this.ask(url, opts));
+  }
+
+  private async ask(url: string, opts?: FetchOptions): Promise<FetchResult> {
     const headers: Record<string, string> = {};
     if (opts?.etag) headers['If-None-Match'] = opts.etag;
     const response = await fetch(url, { headers, ...(opts?.signal ? { signal: opts.signal } : {}) });
@@ -182,7 +189,7 @@ export class MobileCharacterStore implements CharacterStore {
     if (entry.form !== 'zip') throw new Error('A phone library keeps characters as .incu files.');
     const file = new File(this.root(), entry.name);
     if (!file.exists) file.create();
-    file.write(await this.zip.zip(files));
+    await file.write(await this.zip.zip(files));
   }
 
   async remove(entry: LibraryEntryRef): Promise<void> {
@@ -200,7 +207,7 @@ export class MobileCharacterStore implements CharacterStore {
     assertPlainFileName(name);
     const file = new File(this.root(), name);
     if (!file.exists) file.create();
-    file.write(bytes);
+    await file.write(bytes);
   }
 }
 
@@ -226,7 +233,7 @@ export class MobileSourceFiles implements SourceFiles {
     assertPlainFileName(name);
     const file = new File(this.folder(), name);
     if (!file.exists) file.create();
-    file.write(text);
+    await file.write(text);
   }
 
   async remove(name: string): Promise<void> {
@@ -269,7 +276,7 @@ export class MobileFolderSaver implements FileSaver {
     }
     this.lastFolder = folder.uri;
     const file = folder.createFile(options.suggestedName, INCU_MIME);
-    file.write(bytes);
+    await file.write(bytes);
     return { name: file.name };
   }
 }
@@ -291,7 +298,7 @@ export class MobileShareSaver implements FileSaver {
     outbox.create({ intermediates: true });
     const file = new File(outbox, options.suggestedName);
     file.create();
-    file.write(bytes);
+    await file.write(bytes);
     await Sharing.shareAsync(file.uri, {
       mimeType: INCU_MIME,
       UTI: 'public.data',

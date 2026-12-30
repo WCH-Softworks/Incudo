@@ -1,0 +1,1 @@
+Refreshing your content works again: before, it failed until you reopened Incudo. A download cut off by a bad connection no longer leaves entries missing without a word. Saves and exports finish before Incudo says they are done. Android 7.0 can download content. The back, home and recents buttons no longer blend into the page or cover it.
