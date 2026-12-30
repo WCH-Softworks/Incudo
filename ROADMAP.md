@@ -2638,11 +2638,11 @@ After the first release, by the maintainer's call (2026-10-05). Both were buried
 the audit described at the end of that phase.
 - **2014 and 2024 kept apart: first in this section** (a long-standing goal of the maintainer's, put first 2026-12-30; from
   the ADR 0049 item). A character is a 2014 or a 2024 one, and every list it picks from offers that edition's content.
-  Today both editions load together and nothing tells them apart: the Books list can drop one Player's Handbook by
+  Today both editions load together and a character belongs to neither: the Books list can drop one Player's Handbook by
   hand, and a 2014 class's "a martial weapon" still offers 2024 weapons (found in Phase 9's drive). Wants an ADR first. To
-  decide: how a book's or an element's edition is known; how a system declares its editions, since the engine names no
-  game (ADR 0003); whether a character may mix them on purpose; and what a character already saved or imported from
-  Aurora is taken to be.
+  decide: how a book's or an element's edition is known (today only the importer's starting equipment reads one, from
+  "2024" in the book's name); how a system declares its editions, since the engine names no game (ADR 0003); whether a
+  character may mix them on purpose; and what a character already saved or imported from Aurora is taken to be.
 - **Browse filters and links** (the ADR 0053 and ADR 0054 items): filter by tag or setter value ("3rd-level spells",
   "the Wizard list"), say what grants or offers an element beyond a select filtering on one plain tag, and show "also
   defined by" for an id two sources define (Browse shows only the definition that is used).
@@ -2650,8 +2650,8 @@ the audit described at the end of that phase.
   book.
 - **Shorter picker lists** (found by a UX pass on 2026-10-19): Race offers 139 rows, Background 118, a level 1
   Wizard's spellbook 87 spells and a 2014 Fighter's feat list 183, most of them two or three printings of one thing,
-  and every row ends with its book, alignments and languages included. The edition item above removes much of it. Three changes: the character's Books list
-  where the choice is made (at the head of Build or in the picker), so a table that plays one edition can narrow it
+  and every row ends with its book, alignments and languages included. The edition item above should shorten
+  most of these. Three changes: the character's Books list where the choice is made (at the head of Build or in the picker), so a table that plays one edition can narrow it
   there; reprints grouped under one name with an edition chip, so a new player is not left to guess which "Elf" to
   take; and the book left off where every row in a list shares it. After the first release, by the maintainer's call:
   players coming from Aurora are used to long lists.
